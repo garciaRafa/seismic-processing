@@ -1,0 +1,27 @@
+# --- data: track only the folder structure and manifests ---
+data/**/*
+!data/**/
+!data/**/.gitkeep
+!data/**/manifest.yaml
+!data/README.md
+
+# --- C++ build ---
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# --- Devito / SLURM ---
+.devito_cache/
+logs/
+slurm-*.out
+
+# --- generated figures ---
+figures/

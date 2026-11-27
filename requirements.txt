@@ -1,0 +1,6 @@
+numpy>=1.26
+scipy>=1.11
+devito>=4.8
+segyio>=1.9
+pyyaml>=6.0
+matplotlib>=3.8

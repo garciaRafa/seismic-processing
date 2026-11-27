@@ -1,0 +1,37 @@
+# Marmousi2 window over a region with more continuous layers.
+# Before running: inspect the model (viz/plot_model.py) and adjust x_window.
+# Run with --dry-run first to check whether it fits the laptop or goes to NPAD.
+
+dataset: marmousi2_fs_x0-6km
+
+model:
+  type: segy
+  name: marmousi2
+  path: data/models/marmousi2/MODEL_P-WAVE_VELOCITY_1.25m.segy   # adjust to your file name
+  file_spacing: 1.25   # m (original grid)
+  dx: 5.0              # m — integer multiple of 1.25; slowness averaging
+  x_window: [0.0, 6000.0]
+  z_max: 3500.0
+
+acquisition:
+  src_x: [1000.0, 5000.0, 25.0]
+  src_depth: 10.0
+  rec_depth: 10.0
+  rec_spacing: 12.5
+  max_offset: 3000.0
+  split_spread: true
+
+simulation:
+  t_max: 4.0
+  f0: 15.0
+  dt_out: 0.004
+  space_order: 8
+  nbl: 80
+  free_surface: true
+  remove_direct: true
+  water_velocity: 1500.0
+  aperture_crop: true
+  crop_pad: 500.0
+
+compute:
+  assumed_gpts_per_s: 0.15

@@ -1,0 +1,43 @@
+# Flat-layered model — quick laptop test (~minutes).
+# Variant without surface-related multiples:
+#   python modeling/run_modeling.py modeling/configs/layered_test.yaml \
+#       --set simulation.free_surface=false --set dataset=layered_nofs_test
+
+dataset: layered_fs_test
+
+model:
+  type: layered
+  name: layered
+  width: 3000.0        # m
+  depth: 1500.0        # m
+  dx: 10.0
+  dz: 10.0
+  layers:              # z_top (m), vp (m/s)
+    - {z_top: 0.0,    vp: 1500.0}   # water layer
+    - {z_top: 200.0,  vp: 2000.0}   # seabed → strong multiples with a free surface
+    - {z_top: 500.0,  vp: 2400.0}
+    - {z_top: 800.0,  vp: 2900.0}
+    - {z_top: 1100.0, vp: 3500.0}
+
+acquisition:
+  src_x: [500.0, 2500.0, 50.0]   # first, last, step (m)
+  src_depth: 10.0
+  rec_depth: 10.0
+  rec_spacing: 25.0              # → CDP spacing = 12.5 m
+  max_offset: 1000.0
+  split_spread: true
+
+simulation:
+  t_max: 2.0           # s
+  f0: 15.0             # Hz (Ricker, zero phase after correction)
+  dt_out: 0.004        # s
+  space_order: 8
+  nbl: 60              # absorbing layer points (damp)
+  free_surface: true   # true = generates surface-related multiples
+  remove_direct: true  # subtracts the modeling in a water-only model
+  water_velocity: 1500.0
+  aperture_crop: true  # models only the shot ± spread window
+  crop_pad: 500.0      # m
+
+compute:
+  assumed_gpts_per_s: 0.15   # rate used only by the --dry-run estimate

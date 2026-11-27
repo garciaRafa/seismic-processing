@@ -1,0 +1,37 @@
+# Full Marmousi2 (17 x 3.5 km) — intended for NPAD via job array.
+#   sbatch --array=0-64 pipelines/npad/modeling_array.slurm modeling/configs/marmousi2_full.yaml
+# (with shots-per-task=10 → 65 tasks for 641 shots; check with --dry-run)
+
+dataset: marmousi2_fs_full
+
+model:
+  type: segy
+  name: marmousi2
+  path: data/models/marmousi2/MODEL_P-WAVE_VELOCITY_1.25m.segy
+  file_spacing: 1.25
+  dx: 5.0
+  x_window: [0.0, 17000.0]
+  z_max: 3500.0
+
+acquisition:
+  src_x: [500.0, 16500.0, 25.0]
+  src_depth: 10.0
+  rec_depth: 10.0
+  rec_spacing: 12.5
+  max_offset: 3000.0
+  split_spread: true
+
+simulation:
+  t_max: 4.0
+  f0: 15.0
+  dt_out: 0.004
+  space_order: 8
+  nbl: 80
+  free_surface: true
+  remove_direct: true
+  water_velocity: 1500.0
+  aperture_crop: true
+  crop_pad: 500.0
+
+compute:
+  assumed_gpts_per_s: 0.5    # NPAD node (many cores); adjust after the first job
