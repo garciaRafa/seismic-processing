@@ -4,3 +4,4 @@ devito>=4.8
 segyio>=1.9
 pyyaml>=6.0
 matplotlib>=3.8
+pytest>=7.0      # required by Devito's examples.seismic (imports pytest at module level)
