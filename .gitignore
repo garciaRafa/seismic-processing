@@ -25,3 +25,9 @@ slurm-*.out
 
 # --- generated figures ---
 figures/
+
+# interim manifests are copies of the raw ones
+data/interim/**/manifest.yaml
+
+# editor settings
+.vscode/
