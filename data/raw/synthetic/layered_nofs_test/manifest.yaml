@@ -1,0 +1,60 @@
+dataset: layered_nofs_test
+source: synthetic
+generator: modeling/run_modeling.py (Devito, 2D acoustic)
+created: '2026-12-06 21:42:38'
+model_shape:
+- 301
+- 151
+model_spacing:
+- 10.0
+- 10.0
+nshots: 41
+src_x:
+- 500.0
+- 2500.0
+- 50.0
+nt: 501
+dt: 0.004
+config:
+  dataset: layered_nofs_test
+  model:
+    type: layered
+    name: layered
+    width: 3000.0
+    depth: 1500.0
+    dx: 10.0
+    dz: 10.0
+    layers:
+    - z_top: 0.0
+      vp: 1500.0
+    - z_top: 200.0
+      vp: 2000.0
+    - z_top: 500.0
+      vp: 2400.0
+    - z_top: 800.0
+      vp: 2900.0
+    - z_top: 1100.0
+      vp: 3500.0
+  acquisition:
+    src_x:
+    - 500.0
+    - 2500.0
+    - 50.0
+    src_depth: 10.0
+    rec_depth: 10.0
+    rec_spacing: 25.0
+    max_offset: 1000.0
+    split_spread: true
+  simulation:
+    t_max: 2.0
+    f0: 15.0
+    dt_out: 0.004
+    space_order: 8
+    nbl: 60
+    free_surface: false
+    remove_direct: true
+    water_velocity: 1500.0
+    aperture_crop: true
+    crop_pad: 500.0
+  compute:
+    assumed_gpts_per_s: 0.15

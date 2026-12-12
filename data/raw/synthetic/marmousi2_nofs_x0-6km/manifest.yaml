@@ -1,0 +1,52 @@
+dataset: marmousi2_nofs_x0-6km
+source: synthetic
+generator: modeling/run_modeling.py (Devito, 2D acoustic)
+created: '2026-12-06 22:22:09'
+model_shape:
+- 800
+- 466
+model_spacing:
+- 7.5
+- 7.5
+nshots: 117
+src_x:
+- 100.0
+- 5900.0
+- 50.0
+nt: 1001
+dt: 0.004
+config:
+  dataset: marmousi2_nofs_x0-6km
+  model:
+    type: segy
+    name: marmousi2
+    path: data/models/marmousi2/MODEL_P-WAVE_VELOCITY_1.25m.segy
+    file_spacing: 1.25
+    dx: 7.5
+    x_window:
+    - 0.0
+    - 6000.0
+    z_max: 3500.0
+  acquisition:
+    src_x:
+    - 100.0
+    - 5900.0
+    - 50.0
+    src_depth: 10.0
+    rec_depth: 10.0
+    rec_spacing: 12.5
+    max_offset: 3000.0
+    split_spread: true
+  simulation:
+    t_max: 4.0
+    f0: 15.0
+    dt_out: 0.004
+    space_order: 8
+    nbl: 80
+    free_surface: false
+    remove_direct: true
+    water_velocity: 1500.0
+    aperture_crop: true
+    crop_pad: 500.0
+  compute:
+    assumed_gpts_per_s: 1.0
